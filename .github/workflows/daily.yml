@@ -1,0 +1,51 @@
+name: daily-refresh
+
+# Runs the R pipeline once a day, commits the refreshed CSVs back to this repo,
+# and publishes them to the public HuggingFace dataset that Tableau reads.
+# This is what makes the dashboard's weather variable an "automated daily refresh".
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # 06:17 UTC every day
+  workflow_dispatch: {}      # allow manual runs from the Actions tab
+
+permissions:
+  contents: write            # needed to commit the refreshed data/ back
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      # Set these in the repo: Settings > Secrets and variables > Actions
+      IPC_API_KEY: ${{ secrets.IPC_API_KEY }}       # free key from ipcinfo.org
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}             # write-scoped HuggingFace token
+      HF_DATASET_REPO: ${{ vars.HF_DATASET_REPO }}  # sanghoonio/food-security-data
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true   # install package binaries (fast)
+
+      - name: Install R packages
+        run: >-
+          Rscript -e 'install.packages(c("httr2","jsonlite","dplyr","readr",
+          "lubridate","readxl","tidyr","yaml"))'
+
+      - name: Run pipeline
+        run: bash run.sh config.yaml
+
+      - name: Commit refreshed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "data: daily refresh $(date -u +%Y-%m-%d)" || echo "no changes"
+          git push
+
+      - name: Publish to HuggingFace
+        if: env.HF_DATASET_REPO != ''
+        run: |
+          pip install --quiet "huggingface_hub[cli]"
+          hf upload "$HF_DATASET_REPO" data data --repo-type dataset

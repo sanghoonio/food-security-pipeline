@@ -1,0 +1,33 @@
+iso3,country,region,el_nino_affected,capital,lat,lon
+ZWE,Zimbabwe,Southern Africa,TRUE,Harare,-17.83,31.05
+ZMB,Zambia,Southern Africa,TRUE,Lusaka,-15.42,28.28
+MWI,Malawi,Southern Africa,TRUE,Lilongwe,-13.98,33.79
+MOZ,Mozambique,Southern Africa,TRUE,Maputo,-25.97,32.58
+MDG,Madagascar,Southern Africa,TRUE,Antananarivo,-18.88,47.51
+LSO,Lesotho,Southern Africa,TRUE,Maseru,-29.31,27.48
+AGO,Angola,Southern Africa,TRUE,Luanda,-8.84,13.23
+ZAF,South Africa,Southern Africa,TRUE,Pretoria,-25.75,28.19
+ETH,Ethiopia,East Africa,TRUE,Addis Ababa,9.03,38.74
+SOM,Somalia,East Africa,TRUE,Mogadishu,2.04,45.34
+KEN,Kenya,East Africa,TRUE,Nairobi,-1.29,36.82
+SSD,South Sudan,East Africa,TRUE,Juba,4.85,31.58
+SDN,Sudan,East Africa,TRUE,Khartoum,15.50,32.56
+UGA,Uganda,East Africa,TRUE,Kampala,0.35,32.58
+TZA,Tanzania,East Africa,TRUE,Dodoma,-6.16,35.75
+NER,Niger,Sahel,TRUE,Niamey,13.51,2.11
+MLI,Mali,Sahel,TRUE,Bamako,12.64,-8.00
+TCD,Chad,Sahel,TRUE,N'Djamena,12.13,15.06
+NGA,Nigeria,West Africa,TRUE,Abuja,9.08,7.40
+BFA,Burkina Faso,Sahel,TRUE,Ouagadougou,12.37,-1.53
+COD,DR Congo,Central Africa,TRUE,Kinshasa,-4.44,15.27
+IND,India,South Asia,TRUE,New Delhi,28.61,77.21
+PAK,Pakistan,South Asia,TRUE,Islamabad,33.69,73.06
+BGD,Bangladesh,South Asia,TRUE,Dhaka,23.81,90.41
+AFG,Afghanistan,South Asia,TRUE,Kabul,34.53,69.17
+IDN,Indonesia,Southeast Asia,TRUE,Jakarta,-6.21,106.85
+PHL,Philippines,Southeast Asia,TRUE,Manila,14.60,120.98
+GTM,Guatemala,Central America,TRUE,Guatemala City,14.63,-90.51
+HND,Honduras,Central America,TRUE,Tegucigalpa,14.07,-87.19
+HTI,Haiti,Caribbean,TRUE,Port-au-Prince,18.59,-72.31
+YEM,Yemen,Middle East,TRUE,Sana'a,15.35,44.21
+SYR,Syria,Middle East,TRUE,Damascus,33.51,36.29

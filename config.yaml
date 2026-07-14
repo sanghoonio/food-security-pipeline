@@ -1,0 +1,28 @@
+# config.yaml — pipeline configuration.
+#
+# Edit settings here, not in the R code. Loaded and validated by load_config()
+# in scripts/utils.R and passed to every function as `cfg`.
+# Source-specific details tightly coupled to one parser (e.g. the Pink Sheet
+# commodity match-list) live in that extractor, not here.
+
+pipeline_version: "0.1.0"
+
+# --- output ---
+data_dir: data
+reference_file: reference/country_reference.csv
+manifest_file: data/manifest.json
+
+# --- weather (Open-Meteo) — the daily-refresh source ---
+open_meteo_url: "https://api.open-meteo.com/v1/forecast"
+weather_past_days: 92        # Open-Meteo's max look-back on the forecast endpoint
+weather_forecast_days: 7
+anomaly_window_days: 30       # trailing window for the weather anomaly
+
+# --- prices (World Bank Pink Sheet) ---
+pink_sheet_page: "https://www.worldbank.org/en/research/commodity-markets"
+pink_sheet_fallback: "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+price_months_kept: 36         # recent months published (keeps the table Tableau-light)
+price_zscore_window: 12       # trailing window for the ALPS-style price z-score
+
+# --- food insecurity (IPC API v2) ---
+ipc_base: "https://api.ipcinfo.org"

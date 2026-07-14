@@ -1,0 +1,3 @@
+# Copy to .Renviron (which is gitignored) and fill in your key.
+# Register a free IPC API key at https://www.ipcinfo.org/ipc-country-analysis/api/
+IPC_API_KEY=your_ipc_key_here

@@ -1,0 +1,14 @@
+# R session files
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+
+# secrets — never commit the real key
+.Renviron
+
+# scratch
+*.tmp
+
+# macOS
+.DS_Store
