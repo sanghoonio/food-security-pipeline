@@ -41,7 +41,7 @@ Conventions follow established AI-usability principles (see [`ai-attribution.md`
 
 Every run writes `data/manifest.json` — the run timestamp, pipeline version, and each table's source URL + row count (provenance), rewritten after each source so it always matches disk.
 
-**Automation:** [`.github/workflows/daily.yml`](.github/workflows/daily.yml) runs the pipeline daily on GitHub's servers (no server to host), commits the refreshed CSVs, and publishes them to HuggingFace. Requires three repo secrets/variables: `IPC_API_KEY`, `HF_TOKEN`, `HF_DATASET_REPO`.
+**Automation:** [`.github/workflows/daily.yml`](.github/workflows/daily.yml) runs the pipeline daily on GitHub's servers (no server to host) and publishes the refreshed tables to HuggingFace — it does not write back to the repo. Requires three repo secrets/variables: `IPC_API_KEY`, `HF_TOKEN`, `HF_DATASET_REPO`.
 
 ## Connecting Tableau
 

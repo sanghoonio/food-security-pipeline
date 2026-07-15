@@ -1,8 +1,9 @@
 name: daily-refresh
 
-# Runs the R pipeline once a day, commits the refreshed CSVs back to this repo,
-# and publishes them to the public HuggingFace dataset that Tableau reads.
-# This is what makes the dashboard's weather variable an "automated daily refresh".
+# Runs the R pipeline once a day and publishes the refreshed tables to the public
+# HuggingFace dataset that Tableau reads. The repo is code-only — the Action does
+# not write back to it. This is what makes the weather variable an "automated
+# daily refresh".
 
 on:
   schedule:
@@ -10,7 +11,7 @@ on:
   workflow_dispatch: {}      # allow manual runs from the Actions tab
 
 permissions:
-  contents: write            # needed to commit the refreshed data/ back
+  contents: read             # read-only; data goes to HuggingFace, not the repo
 
 jobs:
   refresh:
@@ -35,14 +36,6 @@ jobs:
 
       - name: Run pipeline
         run: bash run.sh config.yaml
-
-      - name: Commit refreshed data
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/
-          git commit -m "data: daily refresh $(date -u +%Y-%m-%d)" || echo "no changes"
-          git push
 
       - name: Publish to HuggingFace
         if: env.HF_DATASET_REPO != ''
