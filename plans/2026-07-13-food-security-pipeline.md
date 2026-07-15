@@ -106,7 +106,7 @@ Built and verified end-to-end:
 - `R/run_pipeline.R` — orchestrator; IPC skipped gracefully when no key.
 - `reference/country_reference.csv` — 32 curated El Niño-affected countries + capital coords.
 - `.github/workflows/daily.yml` — daily cron: run pipeline, commit data, publish to HF.
-- `README.md` (one-pager) + `AI_USAGE.md` (prompts + disclosure).
+- `README.md` (one-pager) + `ai-attribution.md` (AI disclosure + prompts + design principles).
 
 **Open items for Sam:** (1) register IPC API key → validate `extract_ipc.R`; (2) create public GitHub repo `sanghoonio/food-security-pipeline` and push; (3) HF dataset is `sanghoonio/food-security-data`; create a write token; set repo secrets `IPC_API_KEY`, `HF_TOKEN` and variable `HF_DATASET_REPO=sanghoonio/food-security-data`; (4) connect Tableau via the Basic CSV WDC to the HF raw URLs.
 
@@ -122,11 +122,11 @@ Built and verified end-to-end:
 
 **2026-07-14 — house-style alignment (ai-usability guidelines mode).**
 
-Reworked to match the user's reference R pipeline (`seurat-pipeline`), which embodies the databio AI-usability principles. Ran `/ai-usability-audit` in **guidelines mode** → `ai-usability-guidelines.md` (replaces the earlier audit doc). Changes:
+Reworked to the databio AI-usability principles. Ran `/ai-usability-audit` in **guidelines mode**; guidelines folded into `ai-attribution.md`. Changes:
 - Layout: `R/` → `scripts/`; `config.yml` → `config.yaml`; deleted `config.R` (config loading now lives in `utils.R`).
 - `scripts/utils.R`: `parse_args()` (`--config`, `--step`), `load_config()` with required-key validation, `emit_error()` (structured JSON → stderr, exit 1), `log_msg()` → stderr, `%||%`. Roxygen `#'` docstrings.
 - Config is passed as `cfg` everywhere — no global `CONFIG`. Extractors take `cfg`.
 - Orchestrator is **fail-fast** (emit_error on any source failure; weather written first; manifest rewritten after each success), consistent with the exit-on-error model. `run.sh` wrapper added.
 - Verified: `./run.sh`, `--step`, structured errors + exit codes, stdout empty (0 bytes; logs on stderr), manifest correct. Weather 3,168 / prices 251 unchanged.
 
-Pre-flight checklist (P1/P2/P3/P4/P5/P8/P9) all green — see `ai-usability-guidelines.md`.
+Pre-flight checklist (P1/P2/P3/P4/P5/P8/P9) all green — see `ai-attribution.md`.

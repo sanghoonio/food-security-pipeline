@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Pipeline runner. Thin wrapper around scripts/run_pipeline.R so the pipeline can
-# be launched the same way as the reference pipeline.
+# be launched with a single command.
 #
 # Usage:
 #   ./run.sh                     # uses ./config.yaml, runs all sources

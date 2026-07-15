@@ -52,6 +52,10 @@ extract_weather <- function(ref, cfg) {
   }
 
   out <- bind_rows(rows) |>
+    # Open-Meteo's forecast endpoint returns no data for the oldest ~3 weeks of a
+    # 92-day look-back for some countries; drop those empty rows (they'd show as
+    # gaps in Tableau) before computing the anomaly, so history starts at real data.
+    filter(!(is.na(tmax_c) & is.na(precip_mm))) |>
     arrange(iso3, date) |>
     group_by(iso3) |>
     mutate(

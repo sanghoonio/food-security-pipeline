@@ -1,8 +1,8 @@
 # utils.R — shared infrastructure: CLI parsing, config, HTTP, logging, I/O.
 #
 # No source-specific logic lives here so each extractor stays readable. Conventions
-# follow the reference pipeline (scripts/utils.R in seurat-pipeline): structured
-# errors on stderr (emit_error), logs on stderr (log_msg), config passed as `cfg`.
+# (see ai-attribution.md): structured errors on stderr (emit_error), logs on stderr
+# (log_msg), config passed as `cfg`.
 
 suppressPackageStartupMessages({
   library(yaml)

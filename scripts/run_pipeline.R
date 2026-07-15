@@ -5,7 +5,7 @@
 #   Rscript scripts/run_pipeline.R --config config.yaml --step weather   # one source
 #
 # Fail-fast: any source failure exits non-zero with a structured error on stderr
-# (via emit_error), matching the reference pipeline. Sources run weather → prices
+# (via emit_error). Sources run weather → prices
 # → ipc, so the daily variable (weather) is written before any later source could
 # fail. The provenance manifest (data/manifest.json) is rewritten after each
 # success, so it always describes what is actually on disk. IPC is skipped (not
