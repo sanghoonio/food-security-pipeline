@@ -1,9 +1,10 @@
 name: daily-refresh
 
-# Runs the R pipeline once a day and publishes the refreshed tables to the public
-# HuggingFace dataset that Tableau reads. The repo is code-only — the Action does
-# not write back to it. This is what makes the weather variable an "automated
-# daily refresh".
+# Runs the R pipeline once a day and publishes the refreshed tables to (1) the
+# public HuggingFace dataset (canonical, versioned) and (2) the Google Sheet that
+# Tableau Public reads — the only source type it auto-refreshes. The repo is
+# code-only — the Action does not write back to it. This is what makes the
+# weather variable an "automated daily refresh".
 
 on:
   schedule:
@@ -21,6 +22,8 @@ jobs:
       IPC_API_KEY: ${{ secrets.IPC_API_KEY }}       # free key from ipcinfo.org
       HF_TOKEN: ${{ secrets.HF_TOKEN }}             # write-scoped HuggingFace token
       HF_DATASET_REPO: ${{ vars.HF_DATASET_REPO }}  # sanghoonio/food-security-data
+      GSHEETS_SA_JSON: ${{ secrets.GSHEETS_SA_JSON }}             # service-account key (sheet shared with its client_email)
+      GSHEETS_SPREADSHEET_ID: ${{ vars.GSHEETS_SPREADSHEET_ID }}  # the Tableau-feed sheet
     steps:
       - uses: actions/checkout@v4
 
@@ -42,3 +45,12 @@ jobs:
         run: |
           pip install --quiet "huggingface_hub[cli]"
           hf upload "$HF_DATASET_REPO" data data --repo-type dataset
+
+      # Tableau Public only auto-refreshes Google Sheets sources, so mirror the
+      # tables into the sheet the dashboard reads. Runs after the HF upload so a
+      # Sheets failure never blocks the canonical publish.
+      - name: Publish to Google Sheets (Tableau feed)
+        if: env.GSHEETS_SPREADSHEET_ID != ''
+        run: |
+          pip install --quiet gspread
+          python scripts/publish_sheets.py

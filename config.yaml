@@ -26,3 +26,6 @@ price_zscore_window: 12       # trailing window for the ALPS-style price z-score
 
 # --- food insecurity (IPC API v2) ---
 ipc_base: "https://api.ipcinfo.org"
+
+# --- food insecurity (WFP HungerMap LIVE, no key) ---
+hungermap_base: "https://api.hungermapdata.org/v1"

@@ -32,7 +32,7 @@ emit_error <- function(msg, details = list()) {
 }
 
 #' Parse command-line arguments (P2/P3).
-#' Expects: --config path/to/config.yaml   --step weather|prices|ipc|all
+#' Expects: --config path/to/config.yaml   --step weather|prices|hungermap|ipc|all
 parse_args <- function() {
   args <- commandArgs(trailingOnly = TRUE)
   config_path <- "config.yaml"
@@ -61,7 +61,8 @@ load_config <- function(path) {
   required <- c("pipeline_version", "data_dir", "reference_file", "manifest_file",
                 "open_meteo_url", "weather_past_days", "weather_forecast_days",
                 "anomaly_window_days", "pink_sheet_page", "pink_sheet_fallback",
-                "price_months_kept", "price_zscore_window", "ipc_base")
+                "price_months_kept", "price_zscore_window", "ipc_base",
+                "hungermap_base")
   missing <- setdiff(required, names(cfg))
   if (length(missing) > 0) {
     emit_error("config.yaml missing required keys",

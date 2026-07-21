@@ -5,11 +5,11 @@
 #   Rscript scripts/run_pipeline.R --config config.yaml --step weather   # one source
 #
 # Fail-fast: any source failure exits non-zero with a structured error on stderr
-# (via emit_error). Sources run weather → prices
-# → ipc, so the daily variable (weather) is written before any later source could
-# fail. The provenance manifest (data/manifest.json) is rewritten after each
-# success, so it always describes what is actually on disk. IPC is skipped (not
-# failed) when no key is set.
+# (via emit_error). Sources run weather → prices → hungermap → ipc, so the daily
+# variable (weather) is written before any later source could fail. The
+# provenance manifest (data/manifest.json) is rewritten after each success, so it
+# always describes what is actually on disk. IPC is skipped (not failed) when no
+# key is set; hungermap needs no key and always runs.
 
 # --- resolve this script's directory so we can source siblings from any cwd -----
 all_args <- commandArgs(trailingOnly = FALSE)
@@ -20,6 +20,7 @@ source(file.path(script_dir, "utils.R"))
 source(file.path(script_dir, "transform.R"))
 source(file.path(script_dir, "extract_weather.R"))
 source(file.path(script_dir, "extract_prices.R"))
+source(file.path(script_dir, "extract_hungermap.R"))
 source(file.path(script_dir, "extract_ipc.R"))
 
 # --- config + args (P2) ---------------------------------------------------------
@@ -34,9 +35,10 @@ ref <- readr::read_csv(file.path(root, cfg$reference_file), show_col_types = FAL
 # Registry: step name -> function returning a data frame (with a source_url attr).
 # A step may return NULL to mean "skipped, not failed" (IPC when no key is set).
 steps <- list(
-  weather = function() extract_weather(ref, cfg),
-  prices  = function() extract_prices(cfg),
-  ipc     = function() {
+  weather   = function() extract_weather(ref, cfg),
+  prices    = function() extract_prices(cfg),
+  hungermap = function() extract_hungermap(ref, cfg),
+  ipc       = function() {
     if (Sys.getenv("IPC_API_KEY", "") == "") {
       log_msg("  IPC_API_KEY not set — skipping food_insecurity.csv (other sources still run).")
       return(NULL)
@@ -44,9 +46,10 @@ steps <- list(
     extract_ipc(cfg)
   }
 )
-outfile <- list(weather = "weather_daily.csv",
-                prices  = "prices_monthly.csv",
-                ipc     = "food_insecurity.csv")
+outfile <- list(weather   = "weather_daily.csv",
+                prices    = "prices_monthly.csv",
+                hungermap = "hungermap.csv",
+                ipc       = "food_insecurity.csv")
 
 selected <- if (args$step == "all") names(steps) else args$step
 if (!all(selected %in% names(steps))) {
