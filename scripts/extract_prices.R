@@ -7,7 +7,7 @@
 #          metric via a rolling z-score computed in R.
 # Output:  one row per (month, commodity): price, ALPS-style z-score and band.
 #
-# Depends on: utils.R (download_file, log_msg), transform.R (rolling_zscore, alps_label).
+# Depends on: utils.R (download_file, log_msg), transform.R (price_anomaly_z, alps_label).
 # Config is passed in as `cfg` (no global).
 
 suppressPackageStartupMessages({
@@ -99,11 +99,14 @@ extract_prices <- function(cfg) {
     filter(!is.na(price)) |>
     arrange(commodity, month)
 
-  # ALPS-style anomaly on the full history, then trim to recent months for output.
+  # ALPS-style anomaly on the full history (back to 1960 for most series), then
+  # trim to recent months for output — so the 5-year baseline costs no coverage.
   long <- long |>
     group_by(commodity) |>
     mutate(
-      price_zscore = rolling_zscore(price, window = cfg$price_zscore_window),
+      price_zscore = price_anomaly_z(price, month,
+                                     window        = cfg$price_baseline_months,
+                                     deseasonalize = isTRUE(cfg$price_deseasonalize)),
       alps_band    = as.character(alps_label(price_zscore))
     ) |>
     ungroup()
@@ -112,6 +115,14 @@ extract_prices <- function(cfg) {
   out <- long |>
     filter(month >= cutoff) |>
     select(month, commodity, group, unit, price, price_zscore, alps_band)
+
+  # An unlabelled band renders as a blank swatch in Tableau, which reads as
+  # "fine" rather than "unknown". Never ship one silently.
+  blank <- out |> filter(is.na(alps_band)) |> distinct(commodity) |> pull(commodity)
+  if (length(blank) > 0) {
+    log_msg(sprintf("  WARNING: no price band for %s (flat or too-short baseline)",
+                    paste(blank, collapse = ", ")))
+  }
 
   attr(out, "source_url") <- url
   out

@@ -21,8 +21,12 @@ anomaly_window_days: 30       # trailing window for the weather anomaly
 # --- prices (World Bank Pink Sheet) ---
 pink_sheet_page: "https://www.worldbank.org/en/research/commodity-markets"
 pink_sheet_fallback: "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
-price_months_kept: 36         # recent months published (keeps the table Tableau-light)
-price_zscore_window: 12       # trailing window for the ALPS-style price z-score
+price_months_kept: 36           # recent months published (keeps the table Tableau-light)
+price_baseline_months: 60       # baseline for the ALPS-style anomaly. Must span a full
+                                # price cycle — a short window measures momentum, not
+                                # level, and inverts the alert (see transform.R).
+price_deseasonalize: true       # remove the month-of-year effect before comparing, so a
+                                # routine harvest-season move is not read as a shock
 
 # --- food insecurity (IPC API v2) ---
 ipc_base: "https://api.ipcinfo.org"

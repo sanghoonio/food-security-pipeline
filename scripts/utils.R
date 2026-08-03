@@ -61,7 +61,8 @@ load_config <- function(path) {
   required <- c("pipeline_version", "data_dir", "reference_file", "manifest_file",
                 "open_meteo_url", "weather_past_days", "weather_forecast_days",
                 "anomaly_window_days", "pink_sheet_page", "pink_sheet_fallback",
-                "price_months_kept", "price_zscore_window", "ipc_base",
+                "price_months_kept", "price_baseline_months", "price_deseasonalize",
+                "ipc_base",
                 "hungermap_base")
   missing <- setdiff(required, names(cfg))
   if (length(missing) > 0) {
